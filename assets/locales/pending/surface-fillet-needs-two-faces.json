@@ -1,0 +1,34 @@
+{
+  "en": {
+    "ui.surface_fillet_needs_two_faces": "Select a face on each of the two surfaces to round between, then click Surface Fillet.",
+    "ui.surface_chamfer_needs_two_faces": "Select a face on each of the two surfaces to bevel between, then click Surface Chamfer."
+  },
+  "ar": {
+    "ui.surface_fillet_needs_two_faces": "حدّد وجهًا على كل سطح من السطحين المراد التقويس بينهما، ثم انقر على «تقويس سطح».",
+    "ui.surface_chamfer_needs_two_faces": "حدّد وجهًا على كل سطح من السطحين المراد الشطف بينهما، ثم انقر على «شطف السطح»."
+  },
+  "de": {
+    "ui.surface_fillet_needs_two_faces": "Wählen Sie auf jeder der beiden Flächen, zwischen denen gerundet wird, eine Fläche aus und klicken Sie dann auf „Flächenverrundung“.",
+    "ui.surface_chamfer_needs_two_faces": "Wählen Sie auf jeder der beiden Flächen, zwischen denen gefast wird, eine Fläche aus und klicken Sie dann auf „Flächenfase“."
+  },
+  "he": {
+    "ui.surface_fillet_needs_two_faces": "בחרו פאה בכל אחד משני המשטחים שביניהם יש לעגל, ואז לחצו על \"עיגול משטחים\".",
+    "ui.surface_chamfer_needs_two_faces": "בחרו פאה בכל אחד משני המשטחים שביניהם יש לשפע, ואז לחצו על \"שיפוע משטח\"."
+  },
+  "ja": {
+    "ui.surface_fillet_needs_two_faces": "丸める 2 つのサーフェスのそれぞれで面を選択してから、「サーフェスフィレット」をクリックしてください。",
+    "ui.surface_chamfer_needs_two_faces": "面取りする 2 つのサーフェスのそれぞれで面を選択してから、「サーフェス面取り」をクリックしてください。"
+  },
+  "ko": {
+    "ui.surface_fillet_needs_two_faces": "둥글게 할 두 서피스에서 각각 면을 하나씩 선택한 다음 '서피스 필렛'을 클릭하세요.",
+    "ui.surface_chamfer_needs_two_faces": "모따기할 두 서피스에서 각각 면을 하나씩 선택한 다음 '서피스 모따기'를 클릭하세요."
+  },
+  "vi": {
+    "ui.surface_fillet_needs_two_faces": "Hãy chọn một mặt trên mỗi bề mặt cần bo tròn giữa chúng, rồi bấm Bo tròn mặt cong (Surface Fillet).",
+    "ui.surface_chamfer_needs_two_faces": "Hãy chọn một mặt trên mỗi bề mặt cần vát giữa chúng, rồi bấm Vát mép bề mặt."
+  },
+  "zh": {
+    "ui.surface_fillet_needs_two_faces": "请在要倒圆的两个曲面上各选择一个面，再点击“曲面圆角”。",
+    "ui.surface_chamfer_needs_two_faces": "请在要倒角的两个曲面上各选择一个面，再点击“曲面倒角”。"
+  }
+}

@@ -3893,6 +3893,40 @@ impl SolveApp {
             }
             return;
         }
+        // Surface Fillet and Surface Chamfer have no window: they round or bevel where the two
+        // bodies of a face selected on each meet, at the size Fillet or Chamfer opens with.
+        // Started without those two faces, they say so instead of the command's "`a` must be
+        // {body, point}" (#24974). Each face's point picks the side of the other that is kept.
+        if matches!(id, "surface.fillet" | "surface.chamfer") {
+            let faces: Vec<_> = self
+                .session
+                .selection
+                .iter()
+                .filter_map(|s| match s {
+                    solidcraft_engine::Sel::Face { body, point, .. } => Some(json!({ "body": body, "point": point })),
+                    _ => None,
+                })
+                .collect();
+            let fillet = id == "surface.fillet";
+            let (a, b) = match faces.as_slice() {
+                [a, b] if a["body"] != b["body"] => (a, b),
+                _ => {
+                    let hint = if fillet { tr!(self, "ui.surface_fillet_needs_two_faces") } else { tr!(self, "ui.surface_chamfer_needs_two_faces") };
+                    self.set_status(hint.to_owned(), true);
+                    self.restore_command_tab();
+                    return;
+                }
+            };
+            let params = if fillet {
+                json!({ "a": a, "b": b, "radius": dialogs::fillet_radius_default(self) })
+            } else {
+                json!({ "a": a, "b": b, "distance": dialogs::length_default(&self.session, "1") })
+            };
+            if self.run(id, params).is_err() {
+                self.restore_command_tab();
+            }
+            return;
+        }
         // Change Part Size with no standard part selected (its dialog had nothing to open on).
         if id == "parts.resize" {
             dialogs_part_size::needs_a_part(self);
