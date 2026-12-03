@@ -6495,6 +6495,45 @@ fn vertex_chamfer_takes_the_selected_vertices() {
     assert_eq!(count(&app), features + 1, ">1000 selection adds nothing");
 }
 
+/// Surface Fillet and Surface Chamfer have no window: started from the command search they take
+/// a face selected on each of two bodies, with the size Fillet and Chamfer open with. Started
+/// without them, they say what to select instead of the command's "`a` must be {body, point}"
+/// (#24974).
+#[test]
+fn surface_fillet_and_chamfer_take_a_selected_face_on_each_surface() {
+    let sheet = |plane: &str, name: &str, p1: [f64; 2]| {
+        let sketch = format!("{name} sketch");
+        [
+            json!({"command":"sketch.create","params":{"plane":plane,"name":sketch}}),
+            json!({"command":"sketch.rectangle.two_point","params":{"p0":[-10,-10],"p1":p1}}),
+            json!({"command":"sketch.finish","params":{}}),
+            json!({"command":"surface.patch","params":{"sketch":sketch,"body_name":name}}),
+        ]
+    };
+    let picks = vec![
+        Sel::Face { body: "A".into(), index: 0, point: Vec3::new(0.0, 5.0, 0.0) },
+        Sel::Face { body: "B".into(), index: 0, point: Vec3::new(0.0, 0.0, 5.0) },
+    ];
+    for (id, needs) in [("surface.fillet", "then click Surface Fillet"), ("surface.chamfer", "then click Surface Chamfer")] {
+        let mut app = app_with(json!([sheet("XY", "A", [10.0, 10.0]), sheet("XZ", "B", [10.0, 10.0])].concat()));
+        let count = |app: &crate::SolveApp| app.session.doc.features.len();
+        let features = count(&app);
+
+        for selection in [vec![], picks[..1].to_vec(), vec![picks[0].clone(), picks[0].clone()]] {
+            app.session.selection = selection;
+            app.start(id);
+            let (status, error) = app.status.clone().map(|(s, _, e)| (s, e)).unwrap();
+            assert!(error && status.contains(needs), "{id}: {status}");
+            assert!(!status.contains("must be {body, point}"), "{id}: {status}");
+            assert_eq!(count(&app), features, "{id}: nothing is added");
+        }
+
+        app.session.selection = picks.clone();
+        app.start(id);
+        assert_eq!(count(&app), features + 1, "{id}: the two selected surfaces meet in one feature: {:?}", app.status);
+    }
+}
+
 /// A finished sketch is drawn depth-tested, so a point or curve of one that a body hides is not
 /// picked there: the face in front is. Drawn through the bodies (Preferences) or while the sketch
 /// is edited (drawn over everything), it is picked as it shows.

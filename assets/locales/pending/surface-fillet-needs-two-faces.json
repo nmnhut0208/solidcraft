@@ -1,0 +1,14 @@
+{
+  "en": {
+    "ui.surface_fillet_needs_two_faces": "Select a face on each of the two surfaces to round between, then click Surface Fillet.",
+    "ui.surface_chamfer_needs_two_faces": "Select a face on each of the two surfaces to bevel between, then click Surface Chamfer."
+  },
+  "de": {
+    "ui.surface_fillet_needs_two_faces": "Wählen Sie auf jeder der beiden Flächen, zwischen denen gerundet wird, eine Fläche aus und klicken Sie dann auf „Flächenverrundung“.",
+    "ui.surface_chamfer_needs_two_faces": "Wählen Sie auf jeder der beiden Flächen, zwischen denen gefast wird, eine Fläche aus und klicken Sie dann auf „Flächenfase“."
+  },
+  "vi": {
+    "ui.surface_fillet_needs_two_faces": "Hãy chọn một mặt trên mỗi bề mặt cần bo tròn giữa chúng, rồi bấm Bo tròn mặt cong (Surface Fillet).",
+    "ui.surface_chamfer_needs_two_faces": "Hãy chọn một mặt trên mỗi bề mặt cần vát giữa chúng, rồi bấm Vát mép bề mặt."
+  }
+}

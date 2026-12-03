@@ -7142,7 +7142,7 @@ pub(crate) fn remembered_extrude_distance(app: &SolveApp, d: &Dialog) -> Option<
 /// ships with (2 mm) shown in the design's unit. A radius is bound by the faces beside its edges,
 /// and the number read in the design's unit ("2 in" = 50.8 mm) never fits the part (#12418). The
 /// preference keeps the old default when nothing has been applied yet.
-fn fillet_radius_default(app: &SolveApp) -> String {
+pub(crate) fn fillet_radius_default(app: &SolveApp) -> String {
     if let Some(text) = usable_fillet_radius(app, app.last_fillet_radius.trim()) {
         return text;
     }
